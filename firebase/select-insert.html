@@ -38,56 +38,82 @@
     <button type="submit">Зарегистрироваться</button>
   </form> -->
   <!-- SDK подключается через CDN; import и module не используются -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://qufrlcqlsctkdsmkhsqi.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_j3_edwcCyvmGaAZR0dV6Nw_M_v5gkA6';
-    const client = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+  <script type="module">
+    // Подключаем Firebase App и Firestore через CDN (://gstatic.com...)
+    import { initializeApp } from "https://://gstatic.comfirebase-app.js";
+    import { 
+      getFirestore, 
+      collection, 
+      addDoc, 
+      getDocs, 
+      query, 
+      orderBy, 
+      limit, 
+      serverTimestamp 
+    } from "https://://gstatic.comfirebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuu2e6VuYOzZdYdPHB2jmI8JMmQbOimE4",
+      authDomain: "://firebaseapp.com",
+      projectId: "testwebproject-b108e",
+      storageBucket: "testwebproject-b108e.firebasestorage.app",
+      messagingSenderId: "421317461008",
+      appId: "1:421317461008:web:feee5f64aa56c00aaef695"
+    };
+
     const form = document.getElementById('user-form');
     const nameInput = document.getElementById('name');
     const usersList = document.getElementById('users');
     const emailInput = document.getElementById('email')
     const passwordInput = document.getElementById('password')
     const status = document.getElementById('status');
-    async function loadUsers() {
+
+     // Аналог select('id, name, email').order('id', { ascending: false }).limit(100)
+     async function loadUsers() {
       status.textContent = 'Загружаю…';
-      const { data, error } = await client
-        .from('users')
-        .select('id, name, email')
-        .order('id', { ascending: false })
-        .limit(100);
-      if (error) {
+      try {
+        const q = query(usersCollection, limit(100));
+        const snapshot = await getDocs(q);
+
+        usersList.replaceChildren();
+        snapshot.forEach((doc) => {
+          const user = doc.data();
+          const item = document.createElement('li');
+          item.textContent = `ID: ${doc.id} — ${user.name ?? ''} (${user.email ?? ''})`;
+          usersList.appendChild(item);
+        });
+
+        status.textContent = `Загружено записей: ${snapshot.size}`;
+      } catch (error) {
         status.textContent = 'Ошибка загрузки: ' + error.message;
-        return;
       }
-      usersList.replaceChildren();
-      for (const user of data) {
-        const item = document.createElement('li');
-        item.textContent = `ID: ${user.id} — ${user.name ?? ''}`;
-        usersList.appendChild(item);
-      }
-      status.textContent = `Загружено записей: ${data.length}`;
     }
+    // Аналог insert({ name, email, password })
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const name = nameInput.value.trim();
       const email = emailInput.value.trim();
       const password = passwordInput.value.trim();
+
       if (!name) return;
+
       status.textContent = 'Добавляю…';
-      const { error } = await client
-        .from('users')
-        .insert({ name, email, password });
-      if (error) {
+      try {
+        await addDoc(usersCollection, {
+          name,
+          email,
+          password,
+          createdAt: serverTimestamp() // нужно для сортировки по новизне
+        });
+
+        nameInput.value = '';
+        emailInput.value = '';
+        passwordInput.value = '';
+        status.textContent = 'Пользователь добавлен.';
+        await loadUsers();
+      } catch (error) {
         status.textContent = 'Ошибка добавления: ' + error.message;
-        return;
       }
-      nameInput.value = '';
-      status.textContent = 'Пользователь добавлен.';
-      await loadUsers();
     });
     loadUsers();
   </script>
