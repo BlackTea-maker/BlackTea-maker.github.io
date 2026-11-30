@@ -40,7 +40,7 @@
   <!-- SDK подключается через CDN; import и module не используются -->
   <script type="module">
     // Подключаем Firebase App и Firestore через CDN (://gstatic.com...)
-    import { initializeApp } from "https://gstatic.comfirebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import { 
       getFirestore, 
       collection, 
@@ -50,17 +50,20 @@
       orderBy, 
       limit, 
       serverTimestamp 
-    } from "https://gstatic.comfirebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDuu2e6VuYOzZdYdPHB2jmI8JMmQbOimE4",
-      authDomain: "://firebaseapp.com",
+      authDomain: "testwebproject-b108e.firebaseapp.com",
       projectId: "testwebproject-b108e",
       storageBucket: "testwebproject-b108e.firebasestorage.app",
       messagingSenderId: "421317461008",
       appId: "1:421317461008:web:feee5f64aa56c00aaef695"
     };
-
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const usersCollection = collection(db, 'users');
+    
     const form = document.getElementById('user-form');
     const nameInput = document.getElementById('name');
     const usersList = document.getElementById('users');
