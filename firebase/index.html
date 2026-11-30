@@ -80,13 +80,15 @@
   // --- ВАШ ОРИГИНАЛЬНЫЙ КОД БЕЗ ИЗМЕНЕНИЙ ---
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-
+  const REDIRECT_URL = "select-insert.html";
+  
   // 1. Вход через Google
   const loginWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
     try {
       const result = await signInWithPopup(auth, provider);
       console.log("Успешно:", result.user);
+      window.location.href = REDIRECT_URL; // Переход при успехе
     } catch (error) {
       console.error("Ошибка Google:", error.message);
     }
@@ -98,6 +100,7 @@
     try {
       const result = await signInWithPopup(auth, provider);
       console.log("Успешно:", result.user);
+      window.location.href = REDIRECT_URL; // Переход при успехе
     } catch (error) {
       console.error("Ошибка GitHub:", error.message);
     }
@@ -118,6 +121,7 @@
     try {
       const result = await signInWithEmailAndPassword(auth, email, password);
       console.log("Вход успешен:", result.user);
+      window.location.href = REDIRECT_URL; // Переход при успехе
     } catch (error) {
       console.error("Ошибка входа:", error.message);
     }
