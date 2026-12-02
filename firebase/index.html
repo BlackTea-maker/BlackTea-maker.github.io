@@ -46,7 +46,6 @@
   <input type="password" id="password" placeholder="Пароль">
   
   <button id="btn-email-login">Войти по Email</button>
-  <button id="btn-email-reg" style="background: #5f6368;">Регистрация</button>
   
   <hr style="width: 100%; border: 0; border-top: 1px solid #eee;">
   
@@ -106,16 +105,6 @@
     }
   };
 
-  // 3. Регистрация по Email/Password
-  const registerWithEmail = async (email, password) => {
-    try {
-      const result = await createUserWithEmailAndPassword(auth, email, password);
-      console.log("Регистрация успешна:", result.user);
-    } catch (error) {
-      console.error("Ошибка регистрации:", error.message);
-    }
-  };
-
   // 4. Вход по Email/Password
   const loginWithEmail = async (email, password) => {
     try {
@@ -132,11 +121,6 @@
   document.getElementById("btn-google").onclick = loginWithGoogle;
   document.getElementById("btn-github").onclick = loginWithGithub;
   
-  document.getElementById("btn-email-reg").onclick = () => {
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    registerWithEmail(email, password);
-  };
 
   document.getElementById("btn-email-login").onclick = () => {
     const email = document.getElementById("email").value;
