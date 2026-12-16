@@ -116,31 +116,7 @@
     }
   };
   // -----------------------------------------
-  // Функция запроса прав и показа системного уведомления
-const showLoginNotification = async (userEmail) => {
-  if (!("Notification" in window)) return;
 
-  if (Notification.permission === "default") {
-    await Notification.requestPermission();
-  }
-
-  if (Notification.permission === "granted") {
-    new Notification("Успешный вход", {
-      body: `Вы вошли в аккаунт: ${userEmail}`,
-    });
-  }
-};
-
-// Вызов внутри ваших функций входа перед редиректом:
-const loginWithEmail = async (email, password) => {
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    await showLoginNotification(result.user.email);
-    window.location.href = REDIRECT_URL;
-  } catch (error) {
-    console.error("Ошибка входа:", error.message);
-  }
-};
 
   //----------------------------------------------------
   // Привязка ваших функций к кнопкам HTML
